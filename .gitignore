@@ -1,0 +1,6 @@
+build/
+*.exe
+*.app/
+selftest*.txt
+mac/.sign-identity
+var/
