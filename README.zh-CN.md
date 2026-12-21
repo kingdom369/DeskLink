@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="DuoInput icon"></p>
+
 # DuoInput
 
 **一套键盘鼠标，同时用 Windows 电脑和 Mac。** 光标推出一台的屏幕边缘，就出现在另一台上；键盘、剪贴板、文件都跟着过去。
@@ -6,7 +8,7 @@
 
 ## 跟同类比有什么不同
 
-- **零依赖**：Windows 端是 C# 5，用 Windows 自带的 `csc.exe` 编译；Mac 端是纯 Swift。不要运行库、不要框架、不要包管理器、不要安装程序。Windows 版就一个约 130 KB 的 `.exe`。
+- **零依赖**：Windows 端是 C# 5，用 Windows 自带的 `csc.exe` 编译；Mac 端是纯 Swift。不要运行库、不要框架、不要包管理器、不要安装程序。Windows 版就一个约 250 KB 的 `.exe`。
 - **每一行都能看懂**：总共约 8000 行（C# 约 4200、Swift 约 3900）。通信协议逐字节写成文档，两端都对着同一份测试数据自检。
 - **别人卡住的地方它能用**：
   - Windows 锁屏、输密码界面、UAC 弹窗：靠一个 SYSTEM 级小助手。

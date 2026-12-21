@@ -1,4 +1,4 @@
-// 托盘图标、菜单、通知、配对弹窗
+﻿// 托盘图标、菜单、通知、配对弹窗
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -101,21 +101,31 @@ namespace DuoInput
             }
         }
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr LoadImage(IntPtr hInst, IntPtr name, uint type, int cx, int cy, uint load);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr h);
+        static Bitmap appIcon;
+
+        /// 托盘图标 = 程序图标（丝带 D）+ 右下角一个状态圆点（灰没连上 / 橙等配对 / 绿已连上 / 蓝控制 Mac / 紫被 Mac 控制）
         static Icon MakeIcon(Color c)
         {
+            if (appIcon == null)
+            {
+                // csc /win32icon 嵌进去的图标资源号是 32512
+                IntPtr h = LoadImage(Native.GetModuleHandle(null), new IntPtr(32512), 1, 32, 32, 0);
+                if (h != IntPtr.Zero) { using (Icon i = Icon.FromHandle(h)) appIcon = i.ToBitmap(); DestroyIcon(h); }
+            }
             using (Bitmap b = new Bitmap(32, 32))
             {
                 using (Graphics g = Graphics.FromImage(b))
                 {
                     g.SmoothingMode = SmoothingMode.AntiAlias; g.Clear(Color.Transparent);
-                    using (Brush br = new SolidBrush(c)) g.FillEllipse(br, 1, 1, 30, 30);
-                    using (Pen p = new Pen(Color.White, 2.5f))
-                    {
-                        g.DrawRectangle(p, 6, 11, 10, 10);     // 左屏
-                        g.DrawRectangle(p, 17, 11, 9, 10);     // 右屏
-                    }
+                    if (appIcon != null) g.DrawImage(appIcon, 0, 0, 32, 32);
+                    else using (Brush bg = new SolidBrush(Color.FromArgb(20, 20, 28))) g.FillEllipse(bg, 1, 1, 30, 30);
+                    using (Brush br = new SolidBrush(c)) g.FillEllipse(br, 18, 18, 13, 13);
+                    using (Pen p = new Pen(Color.White, 2f)) g.DrawEllipse(p, 18, 18, 13, 13);
                 }
-                return Icon.FromHandle(b.GetHicon());
+                IntPtr hi = b.GetHicon();
+                using (Icon tmp = Icon.FromHandle(hi)) { Icon copy = (Icon)tmp.Clone(); DestroyIcon(hi); return copy; }
             }
         }
 

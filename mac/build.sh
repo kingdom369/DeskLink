@@ -23,6 +23,7 @@ done
 lipo -create build/DuoInput-arm64 build/DuoInput-x86_64 -output "$APP/Contents/MacOS/DuoInput"
 rm -f build/DuoInput-arm64 build/DuoInput-x86_64
 cp Info.plist "$APP/Contents/Info.plist"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 sign() { codesign --force --sign "$IDENTITY" --identifier com.viatree.duoinput "${SIGNFLAGS[@]}" "$APP"; }
 if ! sign 2>/tmp/duoinput-sign.err; then
   if grep -q errSecInternalComponent /tmp/duoinput-sign.err; then

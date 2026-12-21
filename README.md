@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="DuoInput icon"></p>
+
 # DuoInput
 
 **One keyboard and mouse for your Windows PC and your Mac.** Push the cursor off the edge of one screen and it appears on the other. Your keyboard, clipboard and files follow it.
@@ -8,7 +10,7 @@
 
 Tools like this already exist. DuoInput was built with a few rules of its own:
 
-- **Zero dependencies.** The Windows side is plain C# 5 compiled with the `csc.exe` that ships inside Windows. The Mac side is plain Swift. No runtimes, no frameworks, no package managers, no installer. The Windows build is a single ~130 KB `.exe`.
+- **Zero dependencies.** The Windows side is plain C# 5 compiled with the `csc.exe` that ships inside Windows. The Mac side is plain Swift. No runtimes, no frameworks, no package managers, no installer. The Windows build is a single ~250 KB `.exe`.
 - **Every byte is readable.** About 8,000 lines in total (≈4,200 C#, ≈3,900 Swift). The wire protocol is written down byte by byte, with test vectors both sides check against.
 - **Works where the others give up.**
   - The Windows lock screen, the password prompt and UAC dialogs, through a small SYSTEM-level helper.
