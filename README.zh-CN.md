@@ -68,6 +68,7 @@ windows\build.cmd
 cd mac && ./build.sh            # 编出 build/DuoInput.app（Apple 芯片和 Intel 通用，临时签名）
 ./build.sh --install            # 顺便装到「应用程序」并启动
 # 用自己的证书签：DUOINPUT_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
+# 出公证版（借 Xcode 里登录的账号）：DUOINPUT_TEAM_ID=你的团队ID ./notarize.sh
 ```
 
 ## 许可

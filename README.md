@@ -78,6 +78,7 @@ windows\build.cmd
 cd mac && ./build.sh            # ad-hoc signed build/DuoInput.app (arm64 + x86_64)
 ./build.sh --install            # also copies it to /Applications and starts it
 # Sign with your own identity: DUOINPUT_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
+# Notarized release (uses the Apple ID signed in to Xcode): DUOINPUT_TEAM_ID=XXXXXXXXXX ./notarize.sh
 ```
 
 ## How it works
