@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeskLink 下周一 Mac 工位验证指南</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #fff; --ink: #1f2430; --muted: #5b6475;
+    --line: #e3e7ef; --accent: #2563eb; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+    --code-bg: #0f172a; --code-ink: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #111827, #1e3a8a);
+    color: #fff; border-radius: 16px; padding: 28px 30px; margin-bottom: 24px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .5px; }
+  header.hero p { margin: 4px 0; color: #cbd5e1; }
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px;
+    background: rgba(255,255,255,.14); color: #e0e7ff; margin-right: 6px;
+  }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 22px;
+  }
+  nav.toc a { color: var(--accent); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 24px; margin-bottom: 20px;
+  }
+  section h2 {
+    margin: 0 0 12px; font-size: 19px; display: flex; align-items: center; gap: 10px;
+  }
+  section h2 .num {
+    display: inline-flex; width: 28px; height: 28px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 14px; align-items: center; justify-content: center;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: #eef2f8; border: 1px solid #dde3ee; border-radius: 5px;
+    padding: 1px 5px; font: 13px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    word-break: break-all;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-ink); border-radius: 10px;
+    padding: 13px 15px; overflow-x: auto; position: relative;
+    font: 13px/1.55 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    margin: 8px 0 12px;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+  .copy {
+    position: absolute; top: 7px; right: 8px; border: 1px solid #334155; background: #1e293b;
+    color: #cbd5e1; border-radius: 6px; font-size: 11px; padding: 2px 8px; cursor: pointer;
+  }
+  .copy:hover { background: #334155; color: #fff; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5fb; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  .tag.ok { background: #dcfce7; color: var(--ok); }
+  .tag.warn { background: #fef3c7; color: var(--warn); }
+  .tag.bad { background: #fee2e2; color: var(--bad); }
+  .callout {
+    border-left: 4px solid var(--accent); background: #eff6ff;
+    padding: 10px 14px; border-radius: 8px; margin: 10px 0;
+  }
+  .callout.warn { border-color: var(--warn); background: #fffbeb; }
+  .callout.bad { border-color: var(--bad); background: #fef2f2; }
+  label.check {
+    display: flex; gap: 9px; align-items: flex-start; padding: 6px 8px;
+    border-radius: 8px; cursor: pointer; margin: 2px 0;
+  }
+  label.check:hover { background: #f4f7fb; }
+  label.check input { margin-top: 4px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
+  label.check.done > span { color: var(--muted); text-decoration: line-through; }
+  .progress {
+    display: flex; align-items: center; gap: 10px; margin: 8px 0 14px;
+    font-size: 13px; color: var(--muted);
+  }
+  .bar { flex: 1; height: 8px; background: #e5e9f2; border-radius: 999px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
+  @media print {
+    body { background: #fff; }
+    section { break-inside: avoid; box-shadow: none; }
+    .copy { display: none; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>DeskLink · 下周一 Mac 工位验证指南</h1>
+  <p>目标：在一台装有 macOS 的工位电脑上，从零拉取代码 → 编译 → 安装 → 与 Windows 联调，确认改名后的 <strong>DeskLink</strong> 真正可用。</p>
+  <p>
+    <span class="badge">macOS 13+</span>
+    <span class="badge">Apple 芯片 / Intel 均可</span>
+    <span class="badge">预计 40–90 分钟</span>
+    <span class="badge">协议/内部标识刻意保留 DuoInput</span>
+  </p>
+</header>
+
+<nav class="toc">
+  <strong>目录：</strong>
+  <a href="#prep">0 出发前准备</a>
+  <a href="#env">1 Mac 环境</a>
+  <a href="#clone">2 拉取代码</a>
+  <a href="#build">3 编译与静态验证</a>
+  <a href="#install">4 安装与权限</a>
+  <a href="#rename">5 改名检查</a>
+  <a href="#e2e">6 双机联调清单</a>
+  <a href="#trouble">7 故障排查</a>
+  <a href="#record">8 记录与回传</a>
+  <a href="#appendix">附录：路径/预期不变项</a>
+</nav>
+
+<section id="prep">
+  <h2><span class="num">0</span>出发前准备（周五/周末做完）</h2>
+  <ul>
+    <li>确认工位 Mac 的系统版本：苹果菜单 →「关于本机」，需 <strong>macOS 13 (Ventura) 或更高</strong>。</li>
+    <li>确认工位 Mac 和你的 Windows 笔记本能连<strong>同一个 Wi-Fi / 局域网</strong>；如需跨网，两台都装并登录 Tailscale。</li>
+    <li>在工位 Mac 上准备 GitHub 访问：</li>
+  </ul>
+  <div class="grid2">
+    <div>
+      <h3>方式 A：SSH（推荐）</h3>
+<pre><code>ssh-keygen -t ed25519 -C "你的邮箱"
+cat ~/.ssh/id_ed25519.pub | pbcopy
+# 把公钥加到 GitHub → Settings → SSH and GPG keys
+ssh -T git@github.com
+# 期望：Hi kingdom369! You've successfully authenticated...</code><button class="copy">复制</button></pre>
+    </div>
+    <div>
+      <h3>方式 B：HTTPS + 令牌</h3>
+      <p>用 GitHub 账号密码已不行；生成 Personal Access Token（classic，勾 <code>repo</code>），clone 时用户名填 GitHub 用户名、密码填 token。</p>
+    </div>
+  </div>
+  <ul>
+    <li>Windows 笔记本上：<code>build\DeskLink.exe</code> 已编好（本次已产出）；或者到 Windows 上重新跑 <code>windows\build.cmd</code>。</li>
+    <li>新仓库地址：<code>git@github.com:kingdom369/DeskLink.git</code>（默认分支 <code>main</code>，最新提交应为 <code>3de6710</code>）。</li>
+  </ul>
+</section>
+
+<section id="env">
+  <h2><span class="num">1</span>Mac 上要装的环境</h2>
+  <table>
+    <tr><th>需要的东西</th><th>用途</th><th>怎么装 / 怎么确认</th></tr>
+    <tr>
+      <td><strong>Xcode Command Line Tools</strong><br>（含 git、swiftc、lipo、codesign、clang）</td>
+      <td>编译 Swift、合成通用二进制、签名、git 拉代码</td>
+      <td><code>xcode-select --install</code>（弹窗点安装，约 10–20 分钟）；已装可跳过</td>
+    </tr>
+    <tr>
+      <td><strong>Xcode（完整版）</strong> <span class="tag warn">仅公证需要</span></td>
+      <td>只有跑 <code>notarize.sh</code>（Developer ID 签名 + 苹果公证）才需要，且要 Xcode 里登录 Apple ID、填入团队 ID</td>
+      <td>App Store 安装。只验证功能和改名<strong>可以不装</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Git</strong></td>
+      <td>拉代码</td>
+      <td>装了 CLT 就有：<code>git --version</code></td>
+    </tr>
+    <tr>
+      <td><strong>网络</strong></td>
+      <td>访问 GitHub、和 Windows 互通</td>
+      <td>能 <code>ping</code> 通 Windows 的局域网 IP；Mac 监听 24810 端口</td>
+    </tr>
+    <tr>
+      <td><strong>不需要</strong></td>
+      <td>无第三方依赖</td>
+      <td>不用 Homebrew、不用 CocoaPods/SPM、不用 Node/Python、不用装运行时</td>
+    </tr>
+  </table>
+
+  <h3>环境一次检查（打开「终端」逐条跑）</h3>
+<pre><code>sw_vers                              # 期望：ProductVersion 13.x 或更高
+xcode-select -p                      # 期望：/Library/Developer/CommandLineTools 或 /Applications/Xcode.app/Contents/Developer
+git --version                        # 期望：git version 2.x
+swiftc --version                     # 期望：Apple Swift version 5.x / 6.x
+lipo -info /bin/ls >/dev/null; echo "lipo=$?"
+codesign --version; echo "codesign=$?"</code><button class="copy">复制</button></pre>
+  <label class="check"><input type="checkbox"><span>以上命令都有正常输出（没有 command not found / xcode-select: error）</span></label>
+  <div class="callout warn">
+    如果 <code>swiftc --version</code> 提示需要安装命令行工具，先执行 <code>xcode-select --install</code> 并等它装完；装完再重开终端。
+    如果 Mac 只有「完整版 Xcode」而 <code>xcode-select -p</code> 没指向它，执行 <code>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</code>。
+  </div>
+</section>
+
+<section id="clone">
+  <h2><span class="num">2</span>拉取代码并确认版本</h2>
+<pre><code>mkdir -p ~/Projects && cd ~/Projects
+git clone git@github.com:kingdom369/DeskLink.git
+cd DeskLink
+git log --oneline -4
+# 期望（从新到旧）：
+#   3de6710 Rename macOS app bundle and binary to DeskLink
+#   eb2b693 Rename product display title and Windows build output to DeskLink
+#   f133274 1.0.1: app icon, version info, tray shows icon with status dot
+#   4479143 Add notarized release script for macOS
+git status -sb                       # 期望：## main...origin/main，干净
+ls mac windows protocol docs</code><button class="copy">复制</button></pre>
+  <div class="callout">
+    如果已经拉过旧代码，改成：
+    <code>cd ~/Projects/DeskLink &amp;&amp; git pull --ff-only</code>，再确认 <code>git log --oneline -1</code> 是 <code>3de6710</code>（或更新的提交）。
+  </div>
+  <label class="check"><input type="checkbox"><span>代码已拉到 Mac，<code>git log -1</code> 包含 <code>3de6710</code></span></label>
+</section>
+
+<section id="build">
+  <h2><span class="num">3</span>编译 + 静态验证（先不装，纯命令行）</h2>
+
+  <h3>3.1 编译出 DeskLink.app</h3>
+<pre><code>cd ~/Projects/DeskLink/mac
+./build.sh
+# 期望最后输出：编译签名完成：build/DeskLink.app
+ls -la build/DeskLink.app/Contents/MacOS/   # 期望看到 DeskLink</code><button class="copy">复制</button></pre>
+  <p>这一步会：用 <code>swiftc</code> 分别编 arm64 和 x86_64 两份，用 <code>lipo</code> 合成通用二进制，放进 <code>build/DeskLink.app</code>，再临时签名（<code>codesign --sign -</code>）。</p>
+
+  <h3>3.2 检查产物是 DeskLink 且结构正确</h3>
+<pre><code>cd ~/Projects/DeskLink/mac
+ls build/DeskLink.app/Contents/MacOS/
+# 期望：DeskLink（且没有 DuoInput）
+
+lipo -info build/DeskLink.app/Contents/MacOS/DeskLink
+# 期望：Architectures in the fat file: ... are: x86_64 arm64
+
+plutil -lint build/DeskLink.app/Contents/Info.plist
+# 期望：... OK
+
+/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable'      build/DeskLink.app/Contents/Info.plist   # DeskLink
+/usr/libexec/PlistBuddy -c 'Print :CFBundleName'            build/DeskLink.app/Contents/Info.plist   # DeskLink
+/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName'     build/DeskLink.app/Contents/Info.plist   # DeskLink
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier'      build/DeskLink.app/Contents/Info.plist   # com.viatree.duoinput（刻意保留）
+/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/DeskLink.app/Contents/Info.plist
+
+codesign --verify --strict --verbose=2 build/DeskLink.app
+# 期望：valid on disk / satisfies its Designated Requirement</code><button class="copy">复制</button></pre>
+
+  <h3>3.3 跑协议自检（不弹界面、不需要权限）</h3>
+<pre><code>cd ~/Projects/DeskLink/mac
+./build/DeskLink.app/Contents/MacOS/DeskLink --selftest ../protocol/test-vectors.json
+echo "退出码=$?"
+# 期望：输出多行，其中有一行是 "sig_len 64 verify True"，退出码=0
+# 如出现 False / FAIL，把整段输出复制保存</code><button class="copy">复制</button></pre>
+  <p>还可以验证身份模块（会在 <code>~/Library/Application Support/DuoInput/</code> 生成 <code>identity.bin</code>，属正常）：</p>
+<pre><code>./build/DeskLink.app/Contents/MacOS/DeskLink --print-identity
+echo "退出码=$?"
+# 期望：输出一段约 88 个字符的 base64（64 字节公钥），退出码=0</code><button class="copy">复制</button></pre>
+
+  <label class="check"><input type="checkbox"><span>3.1 编译成功，生成 <code>build/DeskLink.app</code>，包内可执行文件名为 <code>DeskLink</code></span></label>
+  <label class="check"><input type="checkbox"><span>3.2 <code>lipo</code> 同时含 x86_64 + arm64；<code>plutil -lint</code> OK；三个显示名均为 DeskLink；<code>codesign --verify</code> 通过</span></label>
+  <label class="check"><input type="checkbox"><span>3.3 <code>--selftest</code> 出现 <code>verify True</code> 且退出码 0；<code>--print-identity</code> 正常输出</span></label>
+
+  <div class="callout">
+    可选：用 <code>du -sh build/DeskLink.app</code> 记录体积，用 <code>file build/DeskLink.app/Contents/MacOS/DeskLink</code> 记录 Mach-O 架构信息，拍照/截图留证。
+  </div>
+</section>
+
+<section id="install">
+  <h2><span class="num">4</span>安装到「应用程序」并给权限</h2>
+<pre><code>cd ~/Projects/DeskLink/mac
+./build.sh --install
+# 期望：
+#   编译签名完成：build/DeskLink.app
+#   已安装到 /Applications/DeskLink.app
+#   已启动
+# （如工位 Mac 之前装过旧版 /Applications/DuoInput.app，脚本会自动关掉它的开机自启并删除旧 app）</code><button class="copy">复制</button></pre>
+
+  <h3>4.1 授权（必须，人工操作）</h3>
+  <ol>
+    <li>看屏幕右上角菜单栏，应出现 <strong>DeskLink</strong>（图标可能是 ● 键鼠 / 键鼠 ! 等状态）。</li>
+    <li>首次运行会弹系统授权提示；或手动打开：<strong>系统设置 → 隐私与安全性</strong>：
+      <ul>
+        <li><strong>辅助功能</strong>：打开 <code>DeskLink</code>（列表里显示的是 DeskLink，不是 DuoInput）；</li>
+        <li><strong>输入监控</strong>：添加/打开 <code>DeskLink</code>。</li>
+      </ul>
+    </li>
+    <li>点菜单栏 DeskLink 图标 →「权限检查」，期望：辅助功能=已给、输入监控=已给、发送事件=已给，没有缺项警告。</li>
+    <li>如果点了「权限检查」后菜单仍显示红点/「缺辅助功能权限」，退出再打开一次 App（菜单 →「退出 DeskLink」后从 /Applications 重新启动）。</li>
+  </ol>
+  <div class="callout warn">
+    临时签名（ad-hoc）每次重新编译签名，macOS 可能要求重新授权一次辅助功能/输入监控，这是正常现象；先删掉旧勾选项再重新添加 DeskLink 即可。
+  </div>
+  <label class="check"><input type="checkbox"><span>App 已安装到 <code>/Applications/DeskLink.app</code> 并启动，菜单栏可见 DeskLink 菜单</span></label>
+  <label class="check"><input type="checkbox"><span>辅助功能、输入监控已授权，菜单「权限检查」全绿</span></label>
+</section>
+
+<section id="rename">
+  <h2><span class="num">5</span>改名检查（Mac + Windows 显示名）</h2>
+
+  <h3>5.1 Mac 上应看到 DeskLink</h3>
+  <table>
+    <tr><th>位置</th><th>期望</th></tr>
+    <tr><td>Finder → 应用程序</td><td><code>DeskLink</code>（图标正常，不显示 DuoInput）</td></tr>
+    <tr><td>点击菜单栏图标</td><td>菜单标题/程序名为 DeskLink；含「本机地址：…（填到 Windows 设置里）」</td></tr>
+    <tr><td>菜单最下方</td><td><code>退出 DeskLink</code>（不是「退出 DuoInput」）</td></tr>
+    <tr><td>菜单 →「设置…」窗口</td><td>窗口标题为 <code>DeskLink 设置</code></td></tr>
+    <tr><td>系统通知（配对/通知）</td><td>通知标题为 <code>DeskLink</code></td></tr>
+    <tr><td>活动监视器</td><td>进程名 <code>DeskLink</code></td></tr>
+    <tr><td>权限列表</td><td>辅助功能 / 输入监控里显示 DeskLink</td></tr>
+    <tr><td>命令行帮助（可选）</td><td><code>/Applications/DeskLink.app/Contents/MacOS/DeskLink --untrust</code> 显示 <code>用法：DeskLink ...</code></td></tr>
+  </table>
+
+  <h3>5.2 Windows 上应看到 DeskLink</h3>
+<pre><code>cd &lt;你的 Windows 仓库路径&gt;
+# 在 PowerShell 里检查文件属性
+(Get-Item .\build\DeskLink.exe).VersionInfo | Format-List FileDescription,ProductName,FileVersion
+# 期望：FileDescription = DeskLink；ProductName = DeskLink；FileVersion = 1.0.1.x
+
+# 协议自检
+.\build\DeskLink.exe --selftest .\protocol\test-vectors.json .\selftest.txt
+Select-String .\selftest.txt -Pattern 'verify'    # 期望能看到 verify True</code><button class="copy">复制</button></pre>
+  <table>
+    <tr><th>位置</th><th>期望</th></tr>
+    <tr><td>资源管理器 / 任务管理器</td><td>可执行文件与进程名 <code>DeskLink.exe</code>；描述/产品名 DeskLink</td></tr>
+    <tr><td>托盘悬停提示</td><td><code>DeskLink · 未连接（正在找 Mac）</code> / <code>DeskLink · 已连接 …</code></td></tr>
+    <tr><td>设置窗口标题</td><td><code>DeskLink 设置</code></td></tr>
+    <tr><td>配对弹窗标题</td><td><code>DeskLink 配对</code></td></tr>
+    <tr><td>气泡通知 / 确认弹窗标题</td><td><code>DeskLink</code></td></tr>
+    <tr><td>计划任务（安装后）</td><td>任务名仍为 <code>\DuoInput\DuoInput</code>、<code>\DuoInput\DuoInput-System</code>，描述为「DeskLink：…」——任务名刻意不改，属预期</td></tr>
+  </table>
+  <div class="callout">
+    以下内部名字<strong>刻意保留 DuoInput</strong>，看到它们不算失败：协议标签 <code>SKM1</code> / <code>SharedKM auth</code>、Mac 的 <code>CFBundleIdentifier=com.viatree.duoinput</code>、配置/日志/缓存目录（<code>~/Library/Application Support/DuoInput</code>、<code>~/Library/Logs/DuoInput</code>、<code>%ProgramData%\DuoInput</code> 等）、安装路径 <code>C:\Program Files\DuoInput\DuoInput.exe</code>、管道与互斥量名、日志文件 <code>duoinput.log</code>。
+  </div>
+  <label class="check"><input type="checkbox"><span>Mac 上以上显示位置均为 DeskLink（截图留证）</span></label>
+  <label class="check"><input type="checkbox"><span>Windows 上文件属性/托盘/设置/配对/弹窗均为 DeskLink（截图留证）</span></label>
+</section>
+
+<section id="e2e">
+  <h2><span class="num">6</span>双机联调清单（真实验证）</h2>
+
+  <h3>6.1 建立连接 & 配对</h3>
+  <ol>
+    <li>确保两台在同一 Wi-Fi。Mac 菜单 → DeskLink → 看「本机地址」（例如 <code>192.168.1.35</code>），可记下。Mac 菜单「未连接（在 24810 端口等 Windows 连过来）」为正常待机状态。</li>
+    <li>Windows 运行 <code>build\DeskLink.exe</code>。首次使用会自动弹出「DeskLink 设置」窗口：</li>
+    <li>把 Mac 的「本机地址」填入 Windows 设置里的 Mac 地址栏 →「保存」。</li>
+    <li>两边连接后各弹一个 6 位数字配对窗（Windows 标题 <code>DeskLink 配对</code>，Mac 标题「和「xxx」配对」）。<strong>数字一致</strong>则两边分别点「一样，配对」/「一致」。</li>
+    <li>期望：两侧状态变为「已连接」/「已连接：xxx」，延迟（ms）显示出来。</li>
+  </ol>
+  <label class="check"><input type="checkbox"><span>已完成首次配对，两边均显示「已连接」</span></label>
+
+  <h3>6.2 基础功能（默认布局：Windows 在左，Mac 在右；以实际「屏幕摆放」设置为准）</h3>
+  <table>
+    <tr><th>#</th><th>验证项</th><th>操作</th><th>期望结果</th><th>通过</th></tr>
+    <tr><td>1</td><td>Windows → Mac 穿越</td><td>Windows 鼠标推到朝 Mac 的屏幕边缘继续推</td><td>光标在 Mac 上出现，Windows 本地光标停住；Mac 出现「正在控制 Windows / Windows 正在控制」相反状态</td><td><input type="checkbox"></td></tr>
+    <tr><td>2</td><td>Mac → Windows 回穿越</td><td>在 Mac 上把光标推回朝 Windows 的边</td><td>光标回到 Windows，Mac 端状态恢复本机</td><td><input type="checkbox"></td></tr>
+    <tr><td>3</td><td>键盘双向输入</td><td>在对方机器的文本框里打字（中英文、符号、退格、回车）</td><td>字符正确、无卡键、无重复</td><td><input type="checkbox"></td></tr>
+    <tr><td>4</td><td>Ctrl ↔ ⌘ 互换</td><td>Windows 上按 Ctrl+C 复制（Mac 接收），Mac 上按 ⌘V 粘贴；反向 Mac ⌘C → Windows Ctrl+V</td><td>复制粘贴生效；设置里关闭「Ctrl/⌘ 互换」后行为回到原名键</td><td><input type="checkbox"></td></tr>
+    <tr><td>5</td><td>鼠标按键 & 滚轮</td><td>左/右/中键、侧键、上下滚轮、触控板滚动</td><td>与本地一致，滚轮方向/速度符合设置</td><td><input type="checkbox"></td></tr>
+    <tr><td>6</td><td>剪贴板：文字</td><td>一端复制文字，到另一端粘贴</td><td>文字一致（含中文、换行）</td><td><input type="checkbox"></td></tr>
+    <tr><td>7</td><td>剪贴板：图片</td><td>截图（Mac ⌘⇧⌃4 / Windows Win+Shift+S）后另一端粘贴</td><td>图片能粘贴</td><td><input type="checkbox"></td></tr>
+    <tr><td>8</td><td>剪贴板：文件/文件夹</td><td>一端在 Finder/资源管理器复制文件，到另一端粘贴</td><td>文件出现在另一端</td><td><input type="checkbox"></td></tr>
+    <tr><td>9</td><td>拖文件到边缘</td><td>把文件拖到面向对方的屏幕边缘，等蓝条出现松手</td><td>文件进对方「下载」文件夹（大文件可观察传输进度、鼠标移动时自动让路）</td><td><input type="checkbox"></td></tr>
+    <tr><td>10</td><td>热键：卡住拉回</td><td>穿越中按 Ctrl+Alt+Shift+Esc（Mac 为 ⌃⌥⇧Esc）</td><td>键鼠立刻回到本机，对方松开所有按键</td><td><input type="checkbox"></td></tr>
+    <tr><td>11</td><td>热键：切换控制</td><td>按 Ctrl+Alt+Shift+Space（Mac ⌃⌥⇧Space）</td><td>控制权在两台间切换</td><td><input type="checkbox"></td></tr>
+    <tr><td>12</td><td>锁定两台</td><td>Windows 托盘 →「锁定两台电脑」（Mac 菜单栏 →「锁定两台」）</td><td>两台同时锁屏</td><td><input type="checkbox"></td></tr>
+    <tr><td>13</td><td>Windows 锁屏可控</td><td>Windows 锁屏后，用 Mac 键鼠移动/输入</td><td>Mac 端可控制 Windows 锁屏界面（SYSTEM 小助手生效）</td><td><input type="checkbox"></td></tr>
+    <tr><td>14</td><td>管理员窗口 / UAC</td><td>Windows 上打开一个管理员窗口或触发 UAC 弹窗，用 Mac 键鼠操作</td><td>可点击/键盘操作（需已安装版，见 6.3）</td><td><input type="checkbox"></td></tr>
+    <tr><td>15</td><td>Mac 锁屏解锁</td><td>Mac 锁屏后，用 Windows 键盘输入 Mac 密码</td><td>能解锁 Mac（屏幕会被唤醒）</td><td><input type="checkbox"></td></tr>
+    <tr><td>16</td><td>防卡键</td><td>在对方机器按住某键，然后断掉 Wi-Fi 10 秒</td><td>断开后对方按键被松开，不会持续连发；恢复后自动重连</td><td><input type="checkbox"></td></tr>
+    <tr><td>17</td><td>断线重连</td><td>关闭再打开 Wi-Fi / 重启一端 App</td><td>几秒内自动重连并恢复「已连接」（无需重新配对）</td><td><input type="checkbox"></td></tr>
+    <tr><td>18</td><td>本机接管</td><td>被对方控制时，动一下本机真实鼠标/键盘</td><td>控制权被本机收回（TAKEOVER），对方退出远控</td><td><input type="checkbox"></td></tr>
+  </table>
+
+  <h3>6.3 安装版（开机自启 / 锁屏 / UAC）验证</h3>
+  <ol>
+    <li><strong>Windows</strong>：托盘右键 →「开机自启（装到本机）」→ UAC 点「是」。期望：
+      <ul>
+        <li>安装到 <code>C:\Program Files\DuoInput\DuoInput.exe</code>（内部路径保留）；</li>
+        <li>计划任务中出现 <code>\DuoInput\DuoInput</code> 与 <code>\DuoInput\DuoInput-System</code>；</li>
+        <li>任务管理器里有 4 个相关进程：主程序（管理员）、SYSTEM 启动器、注入小助手、拖放小进程；</li>
+        <li>日志出现「已接上 SYSTEM 注入小助手」「已接上安全桌面键鼠通道」「拖放小窗口接上了」。</li>
+      </ul>
+    </li>
+    <li><strong>Mac</strong>：菜单栏勾「开机自启」（或终端 <code>/Applications/DeskLink.app/Contents/MacOS/DeskLink --login-item on</code>）。</li>
+    <li>两台各自重启（或注销重登）后：确认两端的「开机自启」都生效、自动连接。</li>
+    <li>验证后如不需要常驻：
+      <ul>
+        <li>Windows：托盘右键取消勾「开机自启（装到本机）」→ UAC 点「是」；</li>
+        <li>Mac：菜单栏取消勾「开机自启」，或将 <code>/Applications/DeskLink.app</code> 拖进废纸篓。</li>
+      </ul>
+    </li>
+  </ol>
+  <label class="check"><input type="checkbox"><span>安装版/开机自启、Windows 锁屏与 UAC 可控、Mac 锁屏解锁均通过</span></label>
+
+  <h3>6.4 日志位置（出问题时收集）</h3>
+  <table>
+    <tr><th>位置</th><th>路径</th></tr>
+    <tr><td>Mac 主日志</td><td><code>~/Library/Logs/DuoInput/duoinput.log</code></td></tr>
+    <tr><td>Mac 注入日志（被控时）</td><td><code>~/Library/Logs/DuoInput/inject.log</code></td></tr>
+    <tr><td>Mac 配置/身份/信任</td><td><code>~/Library/Application Support/DuoInput/</code>（settings.json、identity.bin、trusted.json）</td></tr>
+    <tr><td>Windows 直接运行日志</td><td><code>%LOCALAPPDATA%\DuoInput\logs\</code></td></tr>
+    <tr><td>Windows 安装版日志</td><td><code>C:\ProgramData\DuoInput\logs\</code> 和 <code>C:\Program Files\DuoInput\logs\</code>（SYSTEM 小助手）</td></tr>
+  </table>
+</section>
+
+<section id="trouble">
+  <h2><span class="num">7</span>常见故障排查</h2>
+  <table>
+    <tr><th>现象</th><th>处理</th></tr>
+    <tr><td><code>./build.sh</code> 报 <code>swiftc: command not found</code></td><td>装命令行工具：<code>xcode-select --install</code>；若装了完整 Xcode：<code>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</code>；然后重开终端</td></tr>
+    <tr><td><code>codesign</code> 报 <code>errSecInternalComponent</code>（多见于 SSH 会话）</td><td>在 Mac 本机图形界面的「终端」里重新执行 <code>./build.sh</code>；脚本本身也会尝试通过 <code>gui-run.sh</code> 切到图形会话签名</td></tr>
+    <tr><td>macOS 提示「无法打开，因为来自身份不明的开发者」/「已损坏」</td><td>本构建是 ad-hoc 签名，首次打开：右键 App →「打开」；或 <code>xattr -dr com.apple.quarantine /Applications/DeskLink.app</code>。这不是错误</td></tr>
+    <tr><td>菜单栏一直不出现 / 没有菜单</td><td><code>open -a /Applications/DeskLink.app</code>；查看 <code>~/Library/Logs/DuoInput/duoinput.log</code> 最后几行；<code>pgrep -x DeskLink</code> 确认进程在</td></tr>
+    <tr><td>键盘能动但鼠标/键盘无反应</td><td>重新检查「辅助功能」「输入监控」授权；编译新版后需重新授权；菜单「权限检查」确认三项都是「已给」</td></tr>
+    <tr><td>Windows 一直灰色连不上</td><td>两端是否同一 Wi-Fi；Windows 设置里的 Mac 地址是否为 Mac 菜单「本机地址」的第一个局域网 IP；Mac 是否监听 24810（<code>lsof -nP -iTCP:24810 -sTCP:LISTEN</code>）；检查 macOS 防火墙是否放行</td></tr>
+    <tr><td>Windows 防火墙弹窗</td><td>Windows 是主动连接方，一般不监听端口；如果装了安全软件拦截，放行 <code>DeskLink.exe</code></td></tr>
+    <tr><td>配对码两边不一致</td><td>不要点「一样，配对」；断开重连（一端退出后重开）再看；曾配对过可先在 Windows 托盘「重新配对」清掉信任</td></tr>
+    <tr><td>Mac 上有安全输入提示 / 键盘发不过去</td><td>密码框等会开启 Secure Event Input，Mac 会提示；输入密码结束关闭后恢复</td></tr>
+    <tr><td>需要公证版 / Developer ID 签名</td><td>需完整 Xcode 且登录 Apple ID，然后：<code>cd mac &amp;&amp; DESKLINK_TEAM_ID=你的团队ID ./notarize.sh</code>，产物 <code>var/notary/DeskLink-mac.zip</code>（首次公证可能 30 分钟以上）</td></tr>
+  </table>
+</section>
+
+<section id="record">
+  <h2><span class="num">8</span>结果记录 &amp; 出问题要回传什么</h2>
+  <h3>建议留证</h3>
+  <ul>
+    <li>终端输出截图/文本：<code>sw_vers</code>、<code>swiftc --version</code>、<code>./build.sh</code> 完整输出、<code>lipo -info</code>、<code>codesign --verify</code>、<code>--selftest</code> 输出。</li>
+    <li>界面截图：Mac 菜单栏菜单（含「退出 DeskLink」）、设置窗口标题、权限列表里的 DeskLink、系统通知。</li>
+    <li>双机联调：通过项勾选；失败项记录「哪一项 + 截图 + 两端日志最后 50 行」。</li>
+  </ul>
+  <h3>遇到失败时打包这些信息</h3>
+<pre><code># Mac
+sw_vers; swiftc --version; xcode-select -p
+cd ~/Projects/DeskLink && git log --oneline -1 && git status --short
+tail -80 ~/Library/Logs/DuoInput/duoinput.log
+tail -80 ~/Library/Logs/DuoInput/inject.log
+pgrep -lf DeskLink
+lsof -nP -iTCP:24810
+
+# Windows（PowerShell）
+cd &lt;仓库路径&gt;
+git log --oneline -1; git status --short
+Get-Content "$env:LOCALAPPDATA\DuoInput\logs\*.log" -Tail 80
+Get-Date; ipconfig | Select-String IPv4 -Context 0,1</code><button class="copy">复制</button></pre>
+  <label class="check"><input type="checkbox"><span>验证结果已记录（通过/失败的清单 + 证据）</span></label>
+</section>
+
+<section id="appendix">
+  <h2><span class="num">附</span>附录：预期「不变」的内部名字</h2>
+  <p>本次只改了<strong>显示标题</strong>和<strong>构建产物名</strong>；以下内部标识刻意保留，保证协议互通、旧配置/权限延续。看到它们<strong>不是 bug</strong>：</p>
+  <table>
+    <tr><th>项目</th><th>当前值</th></tr>
+    <tr><td>Windows 构建产物</td><td><code>build\DeskLink.exe</code>（显示名/产品名 DeskLink）</td></tr>
+    <tr><td>Windows 安装路径</td><td><code>C:\Program Files\DuoInput\DuoInput.exe</code></td></tr>
+    <tr><td>Windows 计划任务</td><td><code>\DuoInput\DuoInput</code>、<code>\DuoInput\DuoInput-System</code></td></tr>
+    <tr><td>Windows 配置/日志/缓存目录</td><td><code>C:\ProgramData\DuoInput</code>、<code>%APPDATA%\DuoInput</code>、<code>%LOCALAPPDATA%\DuoInput</code></td></tr>
+    <tr><td>Windows 管道 / 互斥量</td><td><code>DuoInput-main</code>、<code>DuoInput-inject</code>、<code>DuoInput-events</code>、<code>DuoInput-drop-*</code></td></tr>
+    <tr><td>Mac 构建产物</td><td><code>build/DeskLink.app</code>，包内 <code>Contents/MacOS/DeskLink</code>；公证 zip <code>DeskLink-mac.zip</code></td></tr>
+    <tr><td>Mac Bundle ID / 签名标识</td><td><code>com.viatree.duoinput</code></td></tr>
+    <tr><td>Mac 配置/缓存/日志目录</td><td><code>~/Library/Application Support/DuoInput</code>、<code>~/Library/Caches/DuoInput</code>、<code>~/Library/Logs/DuoInput</code>（日志文件 <code>duoinput.log</code>）</td></tr>
+    <tr><td>协议常量</td><td><code>SKM1</code>、<code>SharedKM auth</code>、<code>SharedKM pair</code>、<code>SharedKM v1 session keys</code>；端口 TCP 24810、调试口 127.0.0.1:24811</td></tr>
+    <tr><td>构建环境变量</td><td><code>DESKLINK_SIGN_IDENTITY</code> / <code>DESKLINK_TEAM_ID</code>（仍兼容旧名 <code>DUOINPUT_*</code>）</td></tr>
+  </table>
+  <p>仓库：<code>git@github.com:kingdom369/DeskLink.git</code> · 期望最新提交：<code>3de6710 Rename macOS app bundle and binary to DeskLink</code></p>
+</section>
+
+<footer>DeskLink 下周一 Mac 工位验证指南 · 本文件离线可用，勾选状态保存在本浏览器本地。</footer>
+</div>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+  var KEY = 'desklink-verify-monday-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  var summary = document.createElement('div');
+  summary.className = 'progress';
+  var bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>';
+  var label = document.createElement('span');
+  boxes.length && (function () {
+    var anchor = document.querySelector('#prep');
+    if (anchor) { anchor.parentNode.insertBefore(summary, anchor); }
+    summary.appendChild(bar); summary.appendChild(label);
+  })();
+
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b, i) {
+      b.checked = !!state['c' + i];
+      if (b.parentNode && b.parentNode.classList && b.parentNode.classList.contains('check')) {
+        b.parentNode.classList.toggle('done', b.checked);
+      }
+      if (b.checked) done++;
+    });
+    var pct = boxes.length ? Math.round(done * 100 / boxes.length) : 0;
+    bar.firstChild.style.width = pct + '%';
+    label.textContent = '进度：' + done + ' / ' + boxes.length + '（' + pct + '%）';
+  }
+  boxes.forEach(function (b, i) {
+    b.addEventListener('change', function () {
+      state['c' + i] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = pre.querySelector('.copy');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = pre.textContent.replace(/复制\s*$/, '');
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制'; }, 1200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
