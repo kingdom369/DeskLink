@@ -21,16 +21,16 @@
 12. **设置**：托盘双击或右键 →「设置…」；Mac 菜单栏 →「设置…」。屏幕摆放（拖蓝色方块）、Ctrl/⌘ 互换、鼠标/滚轮速度和方向、四角防误碰、穿越要不要按住修饰键、剪贴板同步开关、文件大小上限、Mac 地址。
 
 ## 二、第一次安装
-- **笔记本**：运行 `build\DuoInput.exe`，托盘右键 →「开机自启（装到本机）」，UAC 弹窗点「是」。它会：
+- **笔记本**：运行 `build\DeskLink.exe`，托盘右键 →「开机自启（装到本机）」，UAC 弹窗点「是」。它会：
   - 复制到 `C:\Program Files\DuoInput\`；
   - 建两个计划任务：`\DuoInput\DuoInput`（登录时以最高权限启动，能控制管理员窗口）和 `\DuoInput\DuoInput-System`（SYSTEM 小助手，让 Mac 能操作笔记本的锁屏和 UAC 弹窗）；
   - 把配置搬到 `C:\ProgramData\DuoInput\`（只有管理员能改）。
 - **Mac**：`/Applications/DuoInput.app`。第一次运行到「系统设置 → 隐私与安全性 → 辅助功能」打开「共用键鼠」。菜单栏勾「开机自启」（远程也可以：`/Applications/DuoInput.app/Contents/MacOS/DuoInput --login-item on`，要在图形会话里跑，SSH 里用 `mac/gui-run.sh` 包一层）。
-- **笔记本更新到新版**：编译后运行 `build\DuoInput.exe --install`，UAC 点「是」。它会停掉旧进程、换掉 `C:\Program Files\DuoInput\DuoInput.exe`、重新拉起。
+- **笔记本更新到新版**：编译后运行 `build\DeskLink.exe --install`，UAC 点「是」。它会停掉旧进程、换掉 `C:\Program Files\DuoInput\DuoInput.exe`、重新拉起。
 - **笔记本装好后应该有 4 个 DuoInput 进程**：主程序（管理员）、SYSTEM 启动器（会话 0）、注入小助手（SYSTEM，会话 1）、拖放小进程（普通身份，`--drop-helper`）。主日志里能看到「已接上 SYSTEM 注入小助手」「已接上安全桌面键鼠通道」「拖放小窗口接上了」三行。
 
 ## 三、重新编译（不需要装任何东西）
-- 笔记本：双击 `windows\build.cmd`（用系统自带的 C# 编译器），产物 `build\DuoInput.exe`。
+- 笔记本：双击 `windows\build.cmd`（用系统自带的 C# 编译器），产物 `build\DeskLink.exe`。
 - Mac：`cd ~/Projects/shared-mouse-keyboard/mac && ./build.sh --install`（用系统自带的 Swift，用固定开发者证书签名，重编译后权限不掉）。
 
 ## 四、文件在哪

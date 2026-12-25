@@ -62,7 +62,7 @@
 ```bat
 :: Windows：用系统自带的 C# 编译器
 windows\build.cmd
-:: 产物 build\DuoInput.exe
+:: 产物 build\DeskLink.exe
 ```
 
 ```bash

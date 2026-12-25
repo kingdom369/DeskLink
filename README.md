@@ -72,7 +72,7 @@ Neither side needs anything you don't already have.
 ```bat
 :: Windows: uses the C# compiler that ships with Windows
 windows\build.cmd
-:: → build\DuoInput.exe
+:: → build\DeskLink.exe
 ```
 
 ```bash

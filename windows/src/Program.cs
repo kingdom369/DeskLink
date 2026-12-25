@@ -80,7 +80,7 @@ namespace DuoInput
             if (s0.peerAddrs.Count == 0)   // 第一次用：还不知道 Mac 在哪
             {
                 Tray.Ui(delegate { SettingsForm.ShowOnce(); });
-                Tray.Notify("第一次使用：在设置里填上 Mac 的地址（Mac 菜单栏 DuoInput 菜单里写着「本机地址」）");
+                Tray.Notify("第一次使用：在设置里填上 Mac 的地址（Mac 菜单栏 DeskLink 菜单里写着「本机地址」）");
             }
 
             SystemEvents.SessionSwitch += delegate (object s, SessionSwitchEventArgs e)

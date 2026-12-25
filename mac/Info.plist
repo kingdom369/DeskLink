@@ -5,9 +5,9 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.viatree.duoinput</string>
 	<key>CFBundleName</key>
-	<string>DuoInput</string>
+	<string>DeskLink</string>
 	<key>CFBundleDisplayName</key>
-	<string>DuoInput</string>
+	<string>DeskLink</string>
 	<key>CFBundleExecutable</key>
 	<string>DuoInput</string>
 	<key>CFBundleIconFile</key>
@@ -27,7 +27,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>DuoInput connects to your Windows PC on the local network to share the keyboard, mouse and clipboard. / DuoInput 需要连接局域网里的 Windows 电脑，才能共用键盘鼠标和剪贴板。</string>
+	<string>DeskLink connects to your Windows PC on the local network to share the keyboard, mouse and clipboard. / DeskLink 需要连接局域网里的 Windows 电脑，才能共用键盘鼠标和剪贴板。</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>VIATREE LLC</string>
 </dict>

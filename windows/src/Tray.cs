@@ -27,7 +27,7 @@ namespace DuoInput
             autoItem = new ToolStripMenuItem("开机自启（装到本机）"); autoItem.Click += delegate { ToggleInstall(); }; menu.Items.Add(autoItem);
             menu.Items.Add("重新配对", null, delegate
             {
-                if (MessageBox.Show("清掉已配对的 Mac，下次连接时重新核对 6 位码？", "DuoInput", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show("清掉已配对的 Mac，下次连接时重新核对 6 位码？", "DeskLink", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 { Trust.Clear(); Connection c = Peer.Main; if (c != null) c.Close("重新配对"); }
             });
             menu.Items.Add("打开日志文件夹", null, delegate { Process.Start("explorer.exe", "\"" + Paths.LogDir + "\""); });
@@ -43,7 +43,7 @@ namespace DuoInput
         {
             if (SystemHelper.IsInstalled())
             {
-                if (MessageBox.Show("取消开机自启并从本机卸载？（设置和配对会保留）", "DuoInput", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                if (MessageBox.Show("取消开机自启并从本机卸载？（设置和配对会保留）", "DeskLink", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 SystemHelper.RunElevated("--uninstall");
             }
             else
@@ -69,7 +69,7 @@ namespace DuoInput
 
         public static void Refresh() { Ui(Update); }
 
-        public static void Notify(string text) { Ui(delegate { if (icon != null) icon.ShowBalloonTip(3000, "DuoInput", text, ToolTipIcon.Info); }); Log.I("通知：" + text); }
+        public static void Notify(string text) { Ui(delegate { if (icon != null) icon.ShowBalloonTip(3000, "DeskLink", text, ToolTipIcon.Info); }); Log.I("通知：" + text); }
 
         static string StateText(out Color color)
         {
@@ -92,7 +92,7 @@ namespace DuoInput
             Color col; string s = StateText(out col);
             string prog = Files.Progress; if (prog.Length > 0) s += " · 传输 " + prog;
             statusItem.Text = s;
-            string tip = "DuoInput · " + s; icon.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
+            string tip = "DeskLink · " + s; icon.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
             string key = col.ToArgb().ToString();
             if (key != lastState)
             {
@@ -137,7 +137,7 @@ namespace DuoInput
             {
                 using (Form f = new Form())
                 {
-                    f.Text = "DuoInput 配对"; f.TopMost = true; f.StartPosition = FormStartPosition.CenterScreen;
+                    f.Text = "DeskLink 配对"; f.TopMost = true; f.StartPosition = FormStartPosition.CenterScreen;
                     f.FormBorderStyle = FormBorderStyle.FixedDialog; f.MaximizeBox = f.MinimizeBox = false;
                     f.AutoScaleMode = AutoScaleMode.Dpi; f.AutoScaleDimensions = new SizeF(96, 96); f.ClientSize = new Size(380, 220);
                     Label a = new Label(); a.Text = "要和「" + peerName + "」配对。两台电脑上的数字一样吗？"; a.SetBounds(20, 16, 340, 40);

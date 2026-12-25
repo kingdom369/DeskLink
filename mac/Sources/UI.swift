@@ -36,7 +36,7 @@ final class StatusUI: NSObject, NSMenuDelegate {
         menu.addItem(withTitle: "权限检查", action: #selector(checkPerms), keyEquivalent: "").target = self
         menu.addItem(withTitle: "打开日志", action: #selector(openLog), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "退出 DuoInput", action: #selector(quit), keyEquivalent: "q").target = self
+        menu.addItem(withTitle: "退出 DeskLink", action: #selector(quit), keyEquivalent: "q").target = self
         item.menu = menu
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { ok, _ in
             DispatchQueue.main.async { self.notifyAuthorized = ok }
@@ -109,7 +109,7 @@ final class StatusUI: NSObject, NSMenuDelegate {
             model = m
             let host = NSHostingController(rootView: SettingsView(m: m))
             let w = NSWindow(contentViewController: host)
-            w.title = "DuoInput 设置"
+            w.title = "DeskLink 设置"
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             settingsWindow = w
@@ -152,7 +152,7 @@ final class StatusUI: NSObject, NSMenuDelegate {
         输入监控：\(listen ? "已给" : "没给")
         发送事件：\(post ? "已给" : "没给")
 
-        没给的请到「系统设置 → 隐私与安全性」里，在「辅助功能」和「输入监控」两项里打开「DuoInput」。
+        没给的请到「系统设置 → 隐私与安全性」里，在「辅助功能」和「输入监控」两项里打开「DeskLink」。
         """, buttons: [("好", {})])
     }
 
@@ -200,7 +200,7 @@ final class StatusUI: NSObject, NSMenuDelegate {
     func notify(_ text: String) {
         Log.i("通知：\(text)")
         let c = UNMutableNotificationContent()
-        c.title = "DuoInput"
+        c.title = "DeskLink"
         c.body = text
         let req = UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil)
         UNUserNotificationCenter.current().add(req) { _ in }

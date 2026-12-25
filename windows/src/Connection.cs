@@ -106,7 +106,7 @@ namespace DuoInput
 
                 WritePlain(Bytes.Concat(Bytes.Ascii("SKM1"), new byte[] { 1 }, Crypto.Sha256(helloI)));
                 byte[] r = ReadPlain();
-                if (r.Length < 6 || Encoding.ASCII.GetString(r, 0, 4) != "SKM1" || r[4] != 2) throw new IOException("对方不是 DuoInput v1");
+                if (r.Length < 6 || Encoding.ASCII.GetString(r, 0, 4) != "SKM1" || r[4] != 2) throw new IOException("对方不是 DeskLink v1");
                 byte[] helloR = Bytes.Slice(r, 5, r.Length - 5);
                 WritePlain(Bytes.Concat(Bytes.Ascii("SKM1"), new byte[] { 3 }, helloI));
 

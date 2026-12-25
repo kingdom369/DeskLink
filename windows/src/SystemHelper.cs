@@ -53,7 +53,7 @@ namespace DuoInput
             string arg = system ? "--system-launcher" : "";
             return "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n" +
                 "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">" +
-                "<RegistrationInfo><Description>DuoInput：Windows 和 Mac 共用一套键盘鼠标</Description></RegistrationInfo>" +
+                "<RegistrationInfo><Description>DeskLink：Windows 和 Mac 共用一套键盘鼠标</Description></RegistrationInfo>" +
                 "<Triggers>" + trigger + "</Triggers><Principals>" + principal + "</Principals>" +
                 "<Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>" +
                 "<StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><AllowHardTerminate>true</AllowHardTerminate><StartWhenAvailable>true</StartWhenAvailable>" +

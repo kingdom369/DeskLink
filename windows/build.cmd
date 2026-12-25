@@ -8,5 +8,5 @@ if not exist "%HERE%..\build" mkdir "%HERE%..\build"
   /win32manifest:"%HERE%app.manifest" /win32icon:"%HERE%app.ico" ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll ^
   /r:"%FW%\System.Web.Extensions.dll" ^
-  /out:"%HERE%..\build\DuoInput.exe" "%HERE%src\*.cs"
+  /out:"%HERE%..\build\DeskLink.exe" "%HERE%src\*.cs"
 exit /b %ERRORLEVEL%

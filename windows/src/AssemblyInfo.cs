@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
-[assembly: AssemblyTitle("DuoInput")]
-[assembly: AssemblyProduct("DuoInput")]
+[assembly: AssemblyTitle("DeskLink")]
+[assembly: AssemblyProduct("DeskLink")]
 [assembly: AssemblyDescription("One keyboard and mouse for Windows + Mac")]
 [assembly: AssemblyCompany("VIATREE LLC")]
 [assembly: AssemblyCopyright("MIT (c) 2026 VIATREE LLC")]

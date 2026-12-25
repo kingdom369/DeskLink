@@ -68,7 +68,7 @@ namespace DuoInput
         SettingsForm()
         {
             Settings s = Settings.Current;
-            Text = "DuoInput 设置"; StartPosition = FormStartPosition.CenterScreen; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
+            Text = "DeskLink 设置"; StartPosition = FormStartPosition.CenterScreen; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
             AutoScaleMode = AutoScaleMode.Dpi; AutoScaleDimensions = new SizeF(96, 96); ClientSize = new Size(520, 640); Font = new Font("Microsoft YaHei UI", 9);
             int y = 12;
             Lbl("屏幕摆放", 12, y, true); y += 24;
