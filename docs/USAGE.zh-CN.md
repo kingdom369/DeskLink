@@ -25,7 +25,7 @@
   - 复制到 `C:\Program Files\DuoInput\`；
   - 建两个计划任务：`\DuoInput\DuoInput`（登录时以最高权限启动，能控制管理员窗口）和 `\DuoInput\DuoInput-System`（SYSTEM 小助手，让 Mac 能操作笔记本的锁屏和 UAC 弹窗）；
   - 把配置搬到 `C:\ProgramData\DuoInput\`（只有管理员能改）。
-- **Mac**：`/Applications/DuoInput.app`。第一次运行到「系统设置 → 隐私与安全性 → 辅助功能」打开「共用键鼠」。菜单栏勾「开机自启」（远程也可以：`/Applications/DuoInput.app/Contents/MacOS/DuoInput --login-item on`，要在图形会话里跑，SSH 里用 `mac/gui-run.sh` 包一层）。
+- **Mac**：`/Applications/DeskLink.app`。第一次运行到「系统设置 → 隐私与安全性 → 辅助功能」打开「共用键鼠」。菜单栏勾「开机自启」（远程也可以：`/Applications/DeskLink.app/Contents/MacOS/DeskLink --login-item on`，要在图形会话里跑，SSH 里用 `mac/gui-run.sh` 包一层）。
 - **笔记本更新到新版**：编译后运行 `build\DeskLink.exe --install`，UAC 点「是」。它会停掉旧进程、换掉 `C:\Program Files\DuoInput\DuoInput.exe`、重新拉起。
 - **笔记本装好后应该有 4 个 DuoInput 进程**：主程序（管理员）、SYSTEM 启动器（会话 0）、注入小助手（SYSTEM，会话 1）、拖放小进程（普通身份，`--drop-helper`）。主日志里能看到「已接上 SYSTEM 注入小助手」「已接上安全桌面键鼠通道」「拖放小窗口接上了」三行。
 
@@ -48,5 +48,5 @@
 - **想重新配对**：托盘 / 菜单栏 →「重新配对」→「是」，几秒后两边都弹 6 位码，一样就两边点「一样，配对」。
 - **鼠标突然过不去**：先看主日志最后几行。日志里偶尔会有「钩子疑似被系统摘掉，重装」，这是程序在自己恢复，几秒内就好。还不行就按 Ctrl+Alt+Shift+Esc，或者托盘「退出」再从开始菜单/计划任务重新启动。
 - **笔记本一锁就自己解开**：那是 Windows Hello 刷脸，跟 DuoInput 无关。
-- **卸载**：托盘右键取消勾「开机自启」（会弹 UAC）。Mac 上把 DuoInput.app 拖进废纸篓。
+- **卸载**：托盘右键取消勾「开机自启」（会弹 UAC）。Mac 上把 DeskLink.app 拖进废纸篓。
 - **调试口**（只给测试用，默认关）：127.0.0.1:24811，一行 JSON 命令。安装版只有管理员在 `C:\ProgramData\DuoInput\` 建了 `debug.enable` 才能开。

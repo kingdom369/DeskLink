@@ -23,7 +23,7 @@ if args.contains("--print-identity") {
 
 if let i = args.firstIndex(of: "--trust") {
     guard i + 3 < args.count, let id = Data(base64Encoded: args[i + 1]), id.count == 64 else {
-        print("用法：DuoInput --trust <64 字节公钥 base64> <名字> <os>")
+        print("用法：DeskLink --trust <64 字节公钥 base64> <名字> <os>")
         exit(2)
     }
     TrustStore.add(id64: id, name: args[i + 2], os: args[i + 3])
@@ -32,7 +32,7 @@ if let i = args.firstIndex(of: "--trust") {
 }
 
 if let i = args.firstIndex(of: "--untrust") {
-    guard i + 1 < args.count else { print("用法：DuoInput --untrust <公钥 base64>"); exit(2) }
+    guard i + 1 < args.count else { print("用法：DeskLink --untrust <公钥 base64>"); exit(2) }
     TrustStore.remove(id: args[i + 1])
     print("已移除信任")
     exit(0)

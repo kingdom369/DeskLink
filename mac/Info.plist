@@ -9,7 +9,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>DeskLink</string>
 	<key>CFBundleExecutable</key>
-	<string>DuoInput</string>
+	<string>DeskLink</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>

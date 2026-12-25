@@ -46,7 +46,7 @@ Tools like this already exist. DuoInput was built with a few rules of its own:
 
 ### Mac
 
-1. Download `DuoInput-mac.zip` from [Releases](../../releases), unzip it and move `DuoInput.app` to `/Applications`.
+1. Download `DeskLink-mac.zip` from [Releases](../../releases), unzip it and move `DeskLink.app` to `/Applications`.
 2. Open it. It lives in the menu bar.
 3. Grant **Accessibility** and **Input Monitoring** in *System Settings → Privacy & Security*.
 4. Optional: menu → **开机自启** (start at login).
@@ -77,10 +77,10 @@ windows\build.cmd
 
 ```bash
 # macOS: needs the Swift compiler (Xcode or the Command Line Tools)
-cd mac && ./build.sh            # ad-hoc signed build/DuoInput.app (arm64 + x86_64)
+cd mac && ./build.sh            # ad-hoc signed build/DeskLink.app (arm64 + x86_64)
 ./build.sh --install            # also copies it to /Applications and starts it
-# Sign with your own identity: DUOINPUT_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
-# Notarized release (uses the Apple ID signed in to Xcode): DUOINPUT_TEAM_ID=XXXXXXXXXX ./notarize.sh
+# Sign with your own identity: DESKLINK_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
+# Notarized release (uses the Apple ID signed in to Xcode): DESKLINK_TEAM_ID=XXXXXXXXXX ./notarize.sh
 ```
 
 ## How it works

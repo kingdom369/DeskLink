@@ -1,12 +1,12 @@
 // 协议测试客户端：在 Mac 本机扮演 Windows（I 方），连 127.0.0.1:24810，按协议逐项测。
 // 编译：swiftc -O -swift-version 5 Tests/ProtoClient.swift Sources/Util.swift Sources/Crypto.swift -o var/protoclient
-// 用法：protoclient <DuoInput 可执行文件路径> [--with-enter]
+// 用法：protoclient <DeskLink 可执行文件路径> [--with-enter]
 import Foundation
 import CryptoKit
 import AppKit
 
 setvbuf(stdout, nil, _IONBF, 0)
-let appBin = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "/Applications/DuoInput.app/Contents/MacOS/DuoInput"
+let appBin = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "/Applications/DeskLink.app/Contents/MacOS/DeskLink"
 let withEnter = CommandLine.arguments.contains("--with-enter")
 var failures = 0
 func ok(_ name: String, _ cond: Bool, _ detail: String = "") {

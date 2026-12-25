@@ -42,14 +42,14 @@
 2. 右键托盘图标 →「开机自启（装到本机）」，在 UAC 弹窗点「是」。它会：
    - 装到 `C:\Program Files\DuoInput`；
    - 建两个计划任务：主程序（管理员身份，能控制管理员窗口），和 SYSTEM 小助手（管锁屏和 UAC）。
-3. 第一次打开会弹出设置窗口，填上 Mac 的地址（Mac 菜单栏 DuoInput 菜单里写着「本机地址」）。
+3. 第一次打开会弹出设置窗口，填上 Mac 的地址（Mac 菜单栏 DeskLink 菜单里写着「本机地址」）。
 
 ### Mac
 
-1. 到 [Releases](../../releases) 下载 `DuoInput-mac.zip`，解压后把 `DuoInput.app` 拖进「应用程序」。
+1. 到 [Releases](../../releases) 下载 `DeskLink-mac.zip`，解压后把 `DeskLink.app` 拖进「应用程序」。
 2. 打开它，它只在菜单栏里显示。
 3. 到「系统设置 → 隐私与安全性」，打开「辅助功能」和「输入监控」。
-4. 想开机自动运行：菜单栏 DuoInput 菜单里勾「开机自启」。
+4. 想开机自动运行：菜单栏 DeskLink 菜单里勾「开机自启」。
 
 ### 配对
 
@@ -67,10 +67,10 @@ windows\build.cmd
 
 ```bash
 # macOS：需要 Swift 编译器（装了 Xcode 或命令行工具就有）
-cd mac && ./build.sh            # 编出 build/DuoInput.app（Apple 芯片和 Intel 通用，临时签名）
+cd mac && ./build.sh            # 编出 build/DeskLink.app（Apple 芯片和 Intel 通用，临时签名）
 ./build.sh --install            # 顺便装到「应用程序」并启动
-# 用自己的证书签：DUOINPUT_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
-# 出公证版（借 Xcode 里登录的账号）：DUOINPUT_TEAM_ID=你的团队ID ./notarize.sh
+# 用自己的证书签：DESKLINK_SIGN_IDENTITY="Developer ID Application: …" ./build.sh
+# 出公证版（借 Xcode 里登录的账号）：DESKLINK_TEAM_ID=你的团队ID ./notarize.sh
 ```
 
 ## 许可
