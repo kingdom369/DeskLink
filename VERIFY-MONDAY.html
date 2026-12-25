@@ -206,8 +206,9 @@ codesign --version; echo "codesign=$?"</code><button class="copy">复制</button
 <pre><code>mkdir -p ~/Projects && cd ~/Projects
 git clone git@github.com:kingdom369/DeskLink.git
 cd DeskLink
-git log --oneline -4
+git log --oneline -5
 # 期望（从新到旧）：
+#   36386ad Add Monday Mac verification guide (HTML)
 #   3de6710 Rename macOS app bundle and binary to DeskLink
 #   eb2b693 Rename product display title and Windows build output to DeskLink
 #   f133274 1.0.1: app icon, version info, tray shows icon with status dot
@@ -216,7 +217,7 @@ git status -sb                       # 期望：## main...origin/main，干净
 ls mac windows protocol docs</code><button class="copy">复制</button></pre>
   <div class="callout">
     如果已经拉过旧代码，改成：
-    <code>cd ~/Projects/DeskLink &amp;&amp; git pull --ff-only</code>，再确认 <code>git log --oneline -1</code> 是 <code>3de6710</code>（或更新的提交）。
+    <code>cd ~/Projects/DeskLink &amp;&amp; git pull --ff-only</code>，再确认 <code>git log --oneline -3</code> 里包含 <code>3de6710</code>（改名提交）<code>36386ad</code>（本指南）。
   </div>
   <label class="check"><input type="checkbox"><span>代码已拉到 Mac，<code>git log -1</code> 包含 <code>3de6710</code></span></label>
 </section>
@@ -467,7 +468,7 @@ Get-Date; ipconfig | Select-String IPv4 -Context 0,1</code><button class="copy">
     <tr><td>协议常量</td><td><code>SKM1</code>、<code>SharedKM auth</code>、<code>SharedKM pair</code>、<code>SharedKM v1 session keys</code>；端口 TCP 24810、调试口 127.0.0.1:24811</td></tr>
     <tr><td>构建环境变量</td><td><code>DESKLINK_SIGN_IDENTITY</code> / <code>DESKLINK_TEAM_ID</code>（仍兼容旧名 <code>DUOINPUT_*</code>）</td></tr>
   </table>
-  <p>仓库：<code>git@github.com:kingdom369/DeskLink.git</code> · 期望最新提交：<code>3de6710 Rename macOS app bundle and binary to DeskLink</code></p>
+  <p>仓库：<code>git@github.com:kingdom369/DeskLink.git</code> · 关键提交：<code>3de6710 Rename macOS app bundle and binary to DeskLink</code>、<code>36386ad Add Monday Mac verification guide (HTML)</code></p>
 </section>
 
 <footer>DeskLink 下周一 Mac 工位验证指南 · 本文件离线可用，勾选状态保存在本浏览器本地。</footer>
